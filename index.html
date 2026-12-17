@@ -470,19 +470,47 @@ body[data-look] .sec.fo{animation:flipo .2s ease-in forwards}body[data-look] .se
                      "old"    only on old menus          -> hidden from customers
    ===================================================================== */
 const REVIEW = false;            // false = customer view (no flags, no old items)
-const DEFAULT_MENU = "summer";  // "summer" (Principal), "drinks" or "winter": the menu that opens first
+const DEFAULT_MENU = "winter";  // "summer" (Principal), "drinks" or "winter": the menu that opens first
 const T=(pt,en,es,de)=>({pt,en,es,de});
 const WITH_FRIES=T("Com batatas fritas e salada","With fries and salad","Con patatas fritas y ensalada","Mit Pommes und Salat");
 
 const foodWinter = [
-  {id:"comer", t:T("Para comer","To eat","Para comer","Essen"), items:[
-    {n:T("Sopa do dia","Soup of the day","Sopa del día","Tagessuppe"),p:"4,00"},
-    {n:T("Sandes de inverno","Winter sandwiches","Sándwiches de invierno","Wintersandwiches"),d:T("Atum, frango, vegetariana, queijo ou ovo","Tuna, chicken, veggie, cheese or egg","Atún, pollo, vegetal, queso o huevo","Thunfisch, Hähnchen, vegetarisch, Käse oder Ei"),p:"6,00"},
+  {id:"smoothies-inverno", t:"Smoothies", price:"7,00", note:T("Sem leite","No milk","Sin leche","Ohne Milch"), items:[
+    {n:"Kale kick",d:T("Couve, banana, citronela, manga","Kale, banana, lemongrass, mango","Kale, plátano, citronela, mango","Grünkohl, Banane, Zitronengras, Mango")},
+    {n:"Pash N' Shot",d:T("Papaia, ananás, manga","Papaya, pineapple, mango","Papaya, piña, mango","Papaya, Ananas, Mango")},
+    {n:"Strawberry split",d:T("Morango e banana","Strawberry and banana","Fresa y plátano","Erdbeere und Banane")},
+    {n:"Açaí dream",d:T("Açaí e banana","Açaí and banana","Açaí y plátano","Açaí und Banane")},
+    {n:"Berry go round",d:T("Mirtilo, framboesa, banana","Blueberry, raspberry, banana","Arándano, frambuesa, plátano","Heidelbeere, Himbeere, Banane")},
+    {n:"Tropical delight",d:T("Manga, cenoura, ananás, maracujá","Mango, carrot, pineapple, passion fruit","Mango, zanahoria, piña, maracuyá","Mango, Karotte, Ananas, Maracuja")},
   ]},
-  {id:"doces", t:T("Doces","Something sweet","Dulces","Süßes"), items:[
-    {n:T("Bolos caseiros","Homemade cakes","Tartas caseras","Hausgemachte Kuchen"),d:T("Bolo de cenoura ou brownie","Carrot cake or brownie","Tarta de zanahoria o brownie","Karottenkuchen oder Brownie"),p:"5,00"},
-    {n:"Banana bread",p:"5,50"},
-    {n:"Cookies",p:"3,50"},
+  {id:"bowls-inverno", t:"Bowls", items:[
+    {star:1,n:"Açaí bowl",d:T("Açaí, fruta do dia, granola, mel","Açaí, fruit of the day, granola, honey","Açaí, fruta del día, granola, miel","Açaí, Obst des Tages, Granola, Honig"),p:"9,50"},
+    {n:"Ocean bowl",d:T("Iogurte grego com espirulina azul, fruta do dia, sementes de chia, granola, mel","Greek yoghurt with blue spirulina, fruit of the day, chia seeds, granola, honey","Yogur griego con espirulina azul, fruta del día, semillas de chía, granola, miel","Griechischer Joghurt mit blauer Spirulina, Obst des Tages, Chiasamen, Granola, Honig"),p:"9,00"},
+  ]},
+  {id:"tostas-inverno", t:T("Tostas","Toasts","Tostas","Toasts"), items:[
+    {n:T("Torrada","Toasted bread","Tostada","Toast"),p:"3,00"},
+    {n:T("Queijo","Cheese","Queso","Käse"),d:T("Queijo, tomate, manteiga, orégãos","Cheese, tomato, butter, oregano","Queso, tomate, mantequilla, orégano","Käse, Tomate, Butter, Oregano"),p:"6,50"},
+    {n:"Algarve",d:T("Queijo, fiambre, tomate, orégãos, azeite","Cheese, ham, tomato, oregano, olive oil","Queso, jamón cocido, tomate, orégano, aceite de oliva","Käse, Kochschinken, Tomate, Oregano, Olivenöl"),p:"7,75"},
+    {n:T("Atum","Tuna","Atún","Thunfisch"),d:T("Pasta de atum, abacate, tomate, queijo, manteiga","Tuna paste, avocado, tomato, cheese, butter","Paté de atún, aguacate, tomate, queso, mantequilla","Thunfischcreme, Avocado, Tomate, Käse, Butter"),p:"8,50"},
+    {star:1,n:T("Frango","Chicken","Pollo","Hähnchen"),d:T("Frango, abacate, tomate, queijo, manteiga","Chicken, avocado, tomato, cheese, butter","Pollo, aguacate, tomate, queso, mantequilla","Hähnchen, Avocado, Tomate, Käse, Butter"),p:"8,50"},
+    {n:"Veggie",d:T("Húmus de tomate seco, guacamole, alface, tomate, cebola frita, queijo, manteiga","Dried tomato hummus, guacamole, lettuce, tomato, fried onion, cheese, butter","Hummus de tomate seco, guacamole, lechuga, tomate, cebolla frita, queso, mantequilla","Hummus mit getrockneten Tomaten, Guacamole, Salat, Tomate, Röstzwiebeln, Käse, Butter"),p:"8,00"},
+  ]},
+  {id:"sopas-inverno", t:T("Sopas","Soups","Sopas","Suppen"), items:[
+    {n:T("Sopa de legumes","Vegetable soup","Sopa de verduras","Gemüsesuppe"),p:"4,00"},
+  ]},
+  {id:"bolos-inverno", t:T("Bolos","Cakes","Tartas","Kuchen"), items:[
+    {n:T("Bolo de cenoura","Carrot cake","Tarta de zanahoria","Karottenkuchen"),d:T("Com fruta do dia","With fruit of the day","Con fruta del día","Mit Obst des Tages"),p:"5,50"},
+    {star:1,n:"Brownie",d:T("Com fruta do dia","With fruit of the day","Con fruta del día","Mit Obst des Tages"),p:"5,50"},
+    {n:T("Pão de banana","Banana bread","Pan de plátano","Bananenbrot"),d:T("Com fruta do dia","With fruit of the day","Con fruta del día","Mit Obst des Tages"),p:"5,50"},
+    {n:T("Petit gâteau","Lava cake","Coulant de chocolate","Lava Cake"),d:T("Com fruta do dia","With fruit of the day","Con fruta del día","Mit Obst des Tages"),p:"5,50"},
+    {n:"Pastel de nata",p:"2,75"},
+  ]},
+  {id:"oats-inverno", t:"Overnight oats", price:"6,75", note:T("Papas de aveia, chia e agave","Oatmeal, chia and agave","Gachas de avena, chía y agave","Haferbrei, Chia und Agave"), items:[
+    {n:"Banana",d:T("Banana, pepitas de chocolate, manteiga de amendoim","Banana, chocolate chips, peanut butter","Plátano, pepitas de chocolate, crema de cacahuete","Banane, Schokostückchen, Erdnussbutter")},
+    {n:T("Manga","Mango","Mango","Mango"),d:T("Manga e mirtilos","Mango and blueberries","Mango y arándanos","Mango und Heidelbeeren")},
+  ]},
+  {id:"batatas-inverno", t:T("Batatas fritas","Fries","Patatas fritas","Pommes"), note:T("pequena / grande","small / large","pequeña / grande","klein / groß"), items:[
+    {n:T("Batatas fritas","French fries","Patatas fritas","Pommes"),p:"4,00 / 6,00"},
   ]},
 ];
 
